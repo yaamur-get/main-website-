@@ -549,7 +549,7 @@ import { FaTiktok } from "react-icons/fa6";
 import type { IconType } from "react-icons";
 
 const PHONE = "920011240";
-const EMAIL = "i.altayeb@yaamur.org.sa";
+const EMAIL = "info@yaamur.org.sa";
 
 const MAP_URL =
   "https://maps.app.goo.gl/sgEdXPt6in6Xqcg58?g_st=ic";

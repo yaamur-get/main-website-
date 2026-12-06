@@ -7574,15 +7574,28 @@ function HeroBackgroundImage({ src, alt, active, priority = false }: {
 // البيانات تؤخذ من ملف NewsSlider، فأي خبر تضيفه هناك يظهر هنا تلقائيًا
 const NEWS_AUTO_MS = 6000; // مدة عرض كل مجموعة قبل الانتقال التلقائي
 
+// function formatDate(isoDate: string) {
+//   return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-GB", {
+//     day: "numeric",
+//     month: "long",
+//     year: "numeric",
+//     timeZone: "UTC",
+//   });
+// }
+
 function formatDate(isoDate: string) {
-  return new Date(`${isoDate}T00:00:00Z`).toLocaleDateString("en-GB", {
-    day: "numeric",
+  const date = new Date(`${isoDate}T00:00:00Z`);
+
+  const day = date.getUTCDate();
+  const month = date.toLocaleDateString("ar-SA", {
     month: "long",
-    year: "numeric",
+    calendar: "gregory",
     timeZone: "UTC",
   });
-}
+  const year = date.getUTCFullYear();
 
+  return `\u200F${day} ${month} ${year}\u200F`;
+}
 function HomeNewsCards({ limit = 3 }: { limit?: number }) {
   // الأحدث أولًا
   const sorted = [...sliderNewsItems].sort((a, b) => b.date.localeCompare(a.date));
@@ -7639,7 +7652,7 @@ function HomeNewsCards({ limit = 3 }: { limit?: number }) {
             <div className="flex flex-1 flex-col p-5 md:p-8 md:w-1/2">
               <div className="mb-2 flex items-center gap-2 text-sm text-gray-500">
                 <Calendar className="h-4 w-4 text-[#08704C]" />
-                <span dir="ltr">{formatDate(item.date)}</span>
+                <span dir="rtl">{formatDate(item.date)}</span>
               </div>
 
               <h3 className="mb-2 text-lg md:text-2xl font-bold leading-snug text-gray-900 line-clamp-2 min-h-[3.5rem] md:min-h-[4rem]">{item.title}</h3>
@@ -7769,31 +7782,29 @@ export default function HomePage() {
       image: "/iamge/adh.png",
     }
   ];
- 
-  const stats = [
-    { number: 10, label: "إجمالي المساجد والجوامع في مسار البناء     ", unit: "", icon: Building2, logo: "01.png" },
-    { number: 413, label: "إجمالي المساجد والجوامع المخدومة", unit: "", icon: Building2, logo: "02.png" },
-    { number: 8, label: " عدد المدن والمحافظات ", unit: "", icon: Building2, logo: "03.png" },
-    { number: 496, label: "إجمالي مشاريع الصيانة المنفذة", unit: "", icon: Wrench, logo: "04.png" },
-    { number: 23, label: "مشاريع الصيانة الطارئة", unit: "", icon: Wrench, logo: "05.png" },
-    { number: 53, label: "الأحياء المستفيدة", unit: "", icon: TrendingUp, logo: "06.png" },
-    { number: 243, label: "المكيفات الجديدة التي تم تركيبها", unit: "", icon: Sparkles, logo: "07.png" },
-    { number: 1185, label: "المكيفات التي تمت صيانتها", unit: "", icon: Wrench, logo: "08.png" },
-    { number: 621, label: "المكيفات التي تم غسلها", unit: "", icon: Wrench, logo: "09.png" },
-    { number: 17057, label: "إجمالي أمتار العزل المنفذة", unit: "م", icon: Building2, logo: "10.png" },
-    { number: 20973, label: "إجمالي أمتار الفرش الجديد", unit: "م", icon: Building2, logo: "11.png" },
-    { number: 67806, label: "إجمالي أمتار الفرش التي تم غسلها", unit: "م", icon: Sparkles, logo: "12.png" },
-    { number: 6783, label: "إجمالي مساحة دورات المياه التي تمت صيانتها أو خدمتها", unit: "م²", icon: Wrench, logo: "13.png" }
-  ];
- 
+ const stats = [
+  { number: 10, label: "إجمالي المساجد والجوامع في مسار البناء", unit: "", icon: Building2, logo: "01.png" },
+  { number: 413, label: "إجمالي المساجد والجوامع المخدومة", unit: "", icon: Building2, logo: "02.png" },
+  { number: 8, label: "عدد المدن والمحافظات", unit: "", icon: Building2, logo: "03.png" },
+  { number: 496, label: "إجمالي مشاريع الصيانة المنفذة", unit: "", icon: Wrench, logo: "04.png" },
+  { number: 23, label: "مشاريع الصيانة الطارئة", unit: "", icon: Wrench, logo: "05.png" },
+  { number: 53, label: "الأحياء المستفيدة", unit: "", icon: TrendingUp, logo: "06.png" },
+  { number: 243, label: "المكيفات الجديدة التي تم تركيبها", unit: "", icon: Sparkles, logo: "07.png" },
+  { number: 1185, label: "المكيفات التي تمت صيانتها", unit: "", icon: Wrench, logo: "08.png" },
+  { number: 621, label: "المكيفات التي تم غسلها", unit: "", icon: Wrench, logo: "09.png" },
+  { number: 17057, label: "إجمالي مساحة العزل المنفذة", unit: "م²", icon: Building2, logo: "10.png" },
+  { number: 20973, label: "إجمالي مساحة الفرش الجديد", unit: "م²", icon: Building2, logo: "11.png" },
+  { number: 67806, label: "إجمالي مساحة الفرش التي تم غسلها", unit: "م²", icon: Sparkles, logo: "12.png" },
+  { number: 6783, label: "إجمالي مساحة دورات المياه التي تمت صيانتها أو خدمتها", unit: "م²", icon: Wrench, logo: "13.png" }
+];
   return (
     <>
       <Head>
-        <title>جمعية يعمر لعناية المساجد | Ya&apos;mur Association</title>
+        <title>جمعية يعمر للعناية بالمساجد | Ya&apos;mur Association</title>
  
         <meta
           name="description"
-          content="جمعية يعمر لعناية المساجد - بناء وصيانة وتشغيل المساجد - مساجدنا عامرة"
+         content="جمعية يعمر للعناية بالمساجد - بناء وصيانة وتشغيل المساجد - مساجد عامرة ونموذجية"
         />
  
         <meta
@@ -8250,10 +8261,13 @@ export default function HomePage() {
                         />
  
                         {stat.unit && (
-                          <span className="text-sm mt-1 text-[#08704C]/80">
-                            {stat.unit}
-                          </span>
-                        )}
+  <span
+    dir="ltr"
+    className="text-lg md:text-xl font-bold mt-1 text-[#08704C]"
+  >
+    {stat.unit}
+  </span>
+)}
                       </div>
  
                       <p className="text-lg font-bold mt-3">

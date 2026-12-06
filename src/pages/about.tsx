@@ -1771,7 +1771,7 @@ const employees: Employee[] = [
     name: " ابراهيم صلاح الطيب ",
     position: "قسم التقنية",
     department: "",
-    image: "",
+    image: "/DSC09123.JPG.jpeg",
   },
   {
     id: 9,
@@ -1868,6 +1868,7 @@ const workAreas = [
 // ضبط موضع الصور بصورة مستقلة لتوحيد مستوى الرأس داخل البطاقات.
 // scale: تكبير الصورة، offset: الإزاحة الرأسية كنسبة من ارتفاع البطاقة.
 const portraitFraming: Record<string, { scale: number; offset: number }> = {
+  "/DSC09123.JPG.jpeg": { scale: 0.82, offset: 18 },
   "/حازم الجعفري.jpg": { scale: 1.65, offset: -45 },
   "/منير الزهراني.jpg": { scale: 1.28, offset: -10 },
   "/أحمد لحمدي.jpg": { scale: 1.00, offset: 0 },

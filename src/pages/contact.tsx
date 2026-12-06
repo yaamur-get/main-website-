@@ -299,7 +299,7 @@ import {
 
 const PHONE = "920011240";
 
-const EMAIL = "i.altayeb@yaamur.org.sa";
+const EMAIL = "info@yaamur.org.sa";
 
 const MAP_LINK = "https://maps.app.goo.gl/sgEdXPt6in6Xqcg58?g_st=ic";
 
